@@ -1,22 +1,30 @@
 const express = require("express");
+const logger = require("./middleware/logger");
+const { notFound, errorHandler } = require("./middleware/error");
+
+const guestsRoutes = require("./routes/guests.routes");
+const roomsRoutes = require("./routes/rooms.routes");
+const bookingsRoutes = require("./routes/bookings.routes");
+
 const app = express();
 
+// core middleware
 app.use(express.json());
+app.use(logger);
 
-app.get("/", (req, res) => {
-  res.status(200).json({ status: "ok" });
-});
+// health
+app.get("/", (req, res) => res.json({ status: "ok" }));
 
-const guestsRouter = require("./routes/guests");
-app.use("/api/guests", guestsRouter);
+// routes (mounted under /api/*)
+app.use("/api/guests", guestsRoutes);
+app.use("/api/rooms", roomsRoutes);
+app.use("/api/bookings", bookingsRoutes);
 
-const roomsRouter = require("./routes/rooms");
-app.use("/api/rooms", roomsRouter);
-
-const bookingsRouter = require("./routes/bookings");
-app.use("/api/bookings", bookingsRouter);
+// errors
+app.use(notFound);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+app.listen(PORT, () =>
+  console.log(`Server running on http://localhost:${PORT}`)
+);

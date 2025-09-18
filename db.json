@@ -1,0 +1,83 @@
+{
+  "guests": [
+    {
+      "guest_id": 1,
+      "first_name": "Anahit",
+      "last_name": "Mkrtchyan",
+      "email": "anna@hotel.test",
+      "phone": "+37477000001",
+      "room_n": 101,
+      "cleaned_at": "2025-09-10T08:15:00Z"
+    },
+    {
+      "guest_id": 3,
+      "first_name": "Anna",
+      "last_name": "Mkrtchyan",
+      "email": "anna@hotel.test",
+      "phone": "+37477123456",
+      "room_n": 101,
+      "cleaned_at": "2025-09-10T08:15:00Z"
+    },
+    {
+      "guest_id": 4,
+      "first_name": "Anna",
+      "last_name": "Mkrtchyan",
+      "email": "anna@hotel.test",
+      "phone": "+37477123456",
+      "room_n": 101,
+      "cleaned_at": "2025-09-10T08:15:00Z"
+    },
+    {
+      "guest_id": 5,
+      "first_name": "Levon",
+      "last_name": "Sargsyan",
+      "email": "levon@hotel.test",
+      "phone": "+37455111222",
+      "room_n": 202,
+      "cleaned_at": "2025-09-10T08:20:00Z"
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": 1,
+      "room_number": 101,
+      "floor": 1,
+      "status": "occupied"
+    },
+    {
+      "room_id": 3,
+      "room_number": 101,
+      "floor": 1,
+      "status": "occupied"
+    },
+    {
+      "room_id": 4,
+      "room_number": 202,
+      "floor": 2,
+      "status": "available"
+    },
+    {
+      "room_id": 5,
+      "room_number": 202,
+      "floor": 2,
+      "status": "available"
+    },
+    {
+      "room_id": 6,
+      "room_number": 202,
+      "floor": 2,
+      "status": "available"
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": 2,
+      "guest_id": 1,
+      "room_id": 3,
+      "check_in_date": "2025-09-18",
+      "check_out_date": "2025-09-20",
+      "num_guests": 2,
+      "status": "reserved"
+    }
+  ]
+}
